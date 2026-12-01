@@ -20,24 +20,21 @@ import kotlinx.coroutines.launch
 import com.example.grocerymanagementapp.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
-import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.core.net.toUri
+import android.app.AlertDialog
 
 @Suppress("Deprecation")
 
 class MainActivity : AppCompatActivity() {
     private lateinit var myButtonScanReceipt: Button
-    private lateinit var myButtonTakePicture: Button
     private lateinit var myTextViewWelcome: TextView
+    private lateinit var myButtonShowDatabase: Button
 
     private lateinit var binding: ActivityMainBinding
 
     private lateinit var auth: FirebaseAuth
-
-    // iv_image is the variable of the shown image
-    private lateinit var ivImage : androidx.appcompat.widget.AppCompatImageView
 
     // The companion object is for the camera permissions
     companion object {
@@ -45,7 +42,7 @@ class MainActivity : AppCompatActivity() {
         private const val CAMERA_REQUEST_CODE = 2
     }
 
-    private var imageSize = 224
+    private var imageSize = 640
 
     private lateinit var masterDatabase: MasterInventory
     private lateinit var personalDatabase: PersonalDatabase
@@ -64,14 +61,12 @@ class MainActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
 
         myButtonScanReceipt = findViewById(R.id.myButtonScanReceipt)
-        myButtonTakePicture = findViewById(R.id.myButtonTakePicture)
         myTextViewWelcome = findViewById(R.id.myTextViewWelcome)
+        myButtonShowDatabase = findViewById(R.id.myButtonShowDatabase)
 
         myButtonScanReceipt.text = getString(R.string.button_text_scan_object)
-        myButtonTakePicture.text = getString(R.string.button_text_refresh_database)
         myTextViewWelcome.text = getString(R.string.text_view_text)
-
-        ivImage = findViewById(R.id.iv_image)
+        myButtonShowDatabase.text = getString(R.string.button_text_show_database)
 
         val app = application as GroceryMusicApplication
 
@@ -111,18 +106,15 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Test listener for myButtonTakePicture
-        // Made more changes to this chunk of code on 11/17/2026
-        myButtonTakePicture.setOnClickListener {
+        myButtonShowDatabase.setOnClickListener {
             lifecycleScope.launch(Dispatchers.IO) {
-                // Claimed it "wasn't used", so I commented it out
-//                val uid = auth.currentUser!!.uid
+                // This must stay so the masterDatabase can be shown in console
                 val masterItems = masterDatabase.dao.getMasterGroceryItems()
-                val personalItems = personalDatabase.dao.getGroceryItems()
-                Log.d("MASTER_DB", masterItems.toString())
-                Log.d("PERSONAL_DB", personalItems.toString())
+            }
+            val intent = Intent(this, DisplayFoodItemsActivity::class.java).apply {
             }
 
+            startActivity(intent)
         }
 
     }
@@ -168,43 +160,57 @@ class MainActivity : AppCompatActivity() {
 
                 val cv = ComputerVision()
 
-                // All this does it put the just-taken
-                // photo on the user's screen
-//              ivImage.setImageBitmap(thumbnail)
+                val confirmationOfItems = AlertDialog.Builder(this)
+                    .setTitle("Are Items Correct?")
+                    .setPositiveButton("Yes") {dialog, which ->
+                        val image = thumbnail.scale(imageSize, imageSize, false)
+                        val str = cv.classifyImage(image, imageSize, this)
 
-                val image = thumbnail.scale(imageSize, imageSize, false)
-                val str = cv.classifyImage(image, imageSize, this)
+                        Log.d("RETURN IS ", str.toString())
 
-                // Check if the items that's about to be
-                // added already exists in personal DB
-                // Made more changes so that individual users can have their own separate
-                // databases based off of their userid
-                lifecycleScope.launch(Dispatchers.IO) {
-                    val uid = auth.currentUser!!.uid
-                    val toAdd = masterDatabase.dao.getMasterGroceryItemFromName(str)
-                    toAdd.quantity = 1.0
+                        // WORK IN PROGRESS: COMPUTER VISION IS A NIGHTMARE
 
-                    if(personalDatabase.dao.checkIfItemExists(toAdd.itemName,uid)) {
-                            personalDatabase.dao.updateItemQuantity(
-                                toAdd.itemName,
-                                uid,
-                                1.0)
+                        //Log.d("THE STRING ARR IS ", str)
+
+
+                        // Check if the items that's about to be
+                        // added already exists in personal DB
+
+                        // Made more changes so that individual users can have their own separate
+                        // databases based off of their userid
+//                        lifecycleScope.launch(Dispatchers.IO) {
+//                            val uid = auth.currentUser!!.uid
+//                            val toAdd = masterDatabase.dao.getMasterGroceryItemFromName(str)
+//                            toAdd.quantity = 1.0
+//
+//                            if(personalDatabase.dao.checkIfItemExists(toAdd.itemName,uid)) {
+//                                personalDatabase.dao.updateItemQuantity(
+//                                    toAdd.itemName,
+//                                    uid,
+//                                    1.0)
+//                            }
+//                            else {
+//                                val personalItem = GroceryItem(
+//                                    itemId =  toAdd.itemID,
+//                                    itemName = toAdd.itemName,
+//                                    quantity = 1.0,
+//                                    expirationDate = toAdd.expirationDate,
+//                                    foodType = toAdd.foodType,
+//                                    userId = uid
+//                                )
+//                                personalDatabase.dao.insert(personalItem)
+//                            }
+//                        }
+//
+//                        Toast.makeText(this, "$str added to database!", Toast.LENGTH_LONG).show()
+
                     }
-                    else {
-                        val personalItem = GroceryItem(
-                            itemId =  toAdd.itemID,
-                            itemName = toAdd.itemName,
-                            quantity = 1.0,
-                            expirationDate = toAdd.expirationDate,
-                            foodType = toAdd.foodType,
-                            userId = uid
-                        )
-                        personalDatabase.dao.insert(personalItem)
+                    .setNegativeButton("No") {dialog, which ->
+                        Toast.makeText(this, "Gotcha! Items not added.", Toast.LENGTH_SHORT).show()
                     }
-                }
-
-                Toast.makeText(this, "$str added to database!", Toast.LENGTH_LONG).show()
-
+                    .setCancelable(false)
+                val dialog: AlertDialog = confirmationOfItems.create()
+                dialog.show()
 
             }
         }

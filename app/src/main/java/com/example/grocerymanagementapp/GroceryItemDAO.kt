@@ -3,6 +3,7 @@ package com.example.grocerymanagementapp
 import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.Query
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface GroceryItemDAO {
@@ -28,6 +29,15 @@ interface GroceryItemDAO {
     @Query("DELETE FROM GroceryItem WHERE userId = :uid")
     suspend fun deleteUserGroceries(uid: String)
 
+    @Query("DELETE FROM GroceryItem WHERE itemName = :name")
+    suspend fun deleteItem(name: String)
+
     @Query("DELETE FROM GroceryItem WHERE itemId = :itemId AND userId = :userId")
     suspend fun deleteItemByUserIdAndItemId(userId: String, itemId: Int)
+
+    @Query("SELECT * FROM GroceryItem")
+    fun getGroceryItemsFlow(): Flow<List<GroceryItem>>
+
+//    @Query("SELECT * FROM GroceryItem ORDER BY itemID ASC")
+//    fun getAllItems(): Flow<List<GroceryItem>>
 }

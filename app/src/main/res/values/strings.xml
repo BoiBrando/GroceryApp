@@ -1,7 +1,9 @@
 <resources>
     <string name="app_name">Grocery Management App</string>
-    <string name="text_view_text">Welcome to the Grocery Management App</string>
-    <string name="button_text_scan_object">Scan Object</string>
+    <string name="text_view_text">StockPot</string>
+    <string name="button_text_scan_object">Scan An Object</string>
     <string name="button_text_refresh_database">Refresh Database</string>
     <string name="button_text_sign_out">Sign Out</string>
+    <string name="title_activity_display_food_items">DisplayFoodItemsActivity</string>
+    <string name="button_text_show_database">Show Database</string>
 </resources>

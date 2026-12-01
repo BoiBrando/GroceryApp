@@ -24,7 +24,7 @@ abstract class MasterInventory: RoomDatabase() {
                     MasterInventory::class.java,
                     "MasterInventory"
                 ).createFromAsset("database/masterDatabase.db")
-                    .fallbackToDestructiveMigration()
+//                    .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = masterDatabase
                 return masterDatabase
