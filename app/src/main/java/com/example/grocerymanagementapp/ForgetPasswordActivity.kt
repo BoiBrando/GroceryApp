@@ -58,5 +58,9 @@ class ForgetPasswordActivity : AppCompatActivity() {
                 ).show()
             }
         }
+        binding.move.setOnClickListener {
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

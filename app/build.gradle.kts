@@ -54,4 +54,6 @@ dependencies {
     implementation(libs.tensorflow.tensorflow.lite.metadata)
     implementation("androidx.room3:room3-runtime:3.0.3")
     ksp("androidx.room3:room3-compiler:3.0.3")
+    implementation("androidx.media3:media3-exoplayer:1.8.0")
+    implementation("androidx.media3:media3-ui:1.8.0")
 }

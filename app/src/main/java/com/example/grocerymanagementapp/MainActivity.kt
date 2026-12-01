@@ -20,6 +20,10 @@ import kotlinx.coroutines.launch
 import com.example.grocerymanagementapp.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
+import android.net.Uri
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.core.net.toUri
 
 @Suppress("Deprecation")
 
@@ -68,6 +72,16 @@ class MainActivity : AppCompatActivity() {
         myTextViewWelcome.text = getString(R.string.text_view_text)
 
         ivImage = findViewById(R.id.iv_image)
+
+        val app = application as GroceryMusicApplication
+
+        if (!app.player.isPlaying) {
+            val audioUri = "android.resource://${packageName}/${R.raw.spurs2}".toUri()
+            app.player.setMediaItem(MediaItem.fromUri(audioUri))
+            app.player.prepare()
+            app.player.repeatMode = Player.REPEAT_MODE_ONE
+            app.player.play()
+        }
 
         binding.myButtonLogout.setOnClickListener {
             auth.signOut()
