@@ -24,6 +24,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.core.net.toUri
 import android.app.AlertDialog
+import android.widget.ImageView
 
 @Suppress("Deprecation")
 
@@ -31,8 +32,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var myButtonScanReceipt: Button
     private lateinit var myTextViewWelcome: TextView
     private lateinit var myButtonShowDatabase: Button
-
     private lateinit var binding: ActivityMainBinding
+    private lateinit var imageView: ImageView
 
     private lateinit var auth: FirebaseAuth
 
@@ -63,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         myButtonScanReceipt = findViewById(R.id.myButtonScanReceipt)
         myTextViewWelcome = findViewById(R.id.myTextViewWelcome)
         myButtonShowDatabase = findViewById(R.id.myButtonShowDatabase)
+        imageView = findViewById(R.id.imageView)
 
         myButtonScanReceipt.text = getString(R.string.button_text_scan_object)
         myTextViewWelcome.text = getString(R.string.text_view_text)
@@ -158,17 +160,46 @@ class MainActivity : AppCompatActivity() {
 
                 val thumbnail: Bitmap = data!!.extras!!.get("data") as Bitmap
 
+                var messageString = ""
+
                 val cv = ComputerVision()
+                val image = thumbnail.scale(imageSize, imageSize, false)
+                val str = cv.classifyImage(image, imageSize, this)
+                if(str.toString() != "[]") {
+                    val list = mutableListOf<GroceryItem>()
+                    list.add(GroceryItem(0, -1, str[0].label, 1.0, "N/A", "N/A", "N/A"))
+                    var listCounter = 1
+                    for(string in str) {
+                        for(i in 0 until listCounter) {
+                            if (string.label == list[i].itemName) {
+                                list[i].quantity++
+                            }
+                            else {
+                                list.add(GroceryItem(listCounter, -1, str[0].label, 1.0, "N/A", "N/A", "N/A"))
+                                listCounter++
+                            }
+                        }
+                    }
+
+                    for(i in 0 until listCounter) {
+                        messageString += list[i].itemName + ": " + list[i].quantity + "\n"
+                    }
+
+                }
+                else {
+                    messageString = "No items were detected"
+                }
 
                 val confirmationOfItems = AlertDialog.Builder(this)
                     .setTitle("Are Items Correct?")
+                    .setMessage(messageString)
                     .setPositiveButton("Yes") {dialog, which ->
-                        val image = thumbnail.scale(imageSize, imageSize, false)
-                        val str = cv.classifyImage(image, imageSize, this)
+                        val resultBitmap = cv.drawBoundingBoxes(image, str)
+
+                        imageView.setImageBitmap(resultBitmap)
 
                         Log.d("RETURN IS ", str.toString())
 
-                        // WORK IN PROGRESS: COMPUTER VISION IS A NIGHTMARE
 
                         //Log.d("THE STRING ARR IS ", str)
 
@@ -178,31 +209,36 @@ class MainActivity : AppCompatActivity() {
 
                         // Made more changes so that individual users can have their own separate
                         // databases based off of their userid
-//                        lifecycleScope.launch(Dispatchers.IO) {
-//                            val uid = auth.currentUser!!.uid
-//                            val toAdd = masterDatabase.dao.getMasterGroceryItemFromName(str)
-//                            toAdd.quantity = 1.0
-//
-//                            if(personalDatabase.dao.checkIfItemExists(toAdd.itemName,uid)) {
-//                                personalDatabase.dao.updateItemQuantity(
-//                                    toAdd.itemName,
-//                                    uid,
-//                                    1.0)
-//                            }
-//                            else {
-//                                val personalItem = GroceryItem(
-//                                    itemId =  toAdd.itemID,
-//                                    itemName = toAdd.itemName,
-//                                    quantity = 1.0,
-//                                    expirationDate = toAdd.expirationDate,
-//                                    foodType = toAdd.foodType,
-//                                    userId = uid
-//                                )
-//                                personalDatabase.dao.insert(personalItem)
-//                            }
-//                        }
-//
-//                        Toast.makeText(this, "$str added to database!", Toast.LENGTH_LONG).show()
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            for (string in str) {
+
+                                val uid = auth.currentUser!!.uid
+                                val toAdd =
+                                    masterDatabase.dao.getMasterGroceryItemFromName(string.label)
+                                toAdd.quantity = 1.0
+
+                                if (personalDatabase.dao.checkIfItemExists(toAdd.itemName, uid)) {
+                                    personalDatabase.dao.updateItemQuantity(
+                                        toAdd.itemName,
+                                        uid,
+                                        1.0
+                                    )
+                                } else {
+                                    val personalItem = GroceryItem(
+                                        itemId = toAdd.itemID,
+                                        itemName = toAdd.itemName,
+                                        quantity = 1.0,
+                                        expirationDate = toAdd.expirationDate,
+                                        foodType = toAdd.foodType,
+                                        userId = uid
+                                    )
+                                    personalDatabase.dao.insert(personalItem)
+                                }
+                            }
+
+                        }
+
+                        Toast.makeText(this, "Items added to database!", Toast.LENGTH_LONG).show()
 
                     }
                     .setNegativeButton("No") {dialog, which ->

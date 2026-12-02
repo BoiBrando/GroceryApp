@@ -31,7 +31,7 @@ class SignupActivity : AppCompatActivity() {
                 Toast.makeText(baseContext, "Authentication Failed: Email Too Long", Toast.LENGTH_LONG).show()
             else if(!inputEmail.contains("@") || !inputEmail.contains("."))
                 Toast.makeText(baseContext, "Authentication Failed: Email Not Valid", Toast.LENGTH_LONG).show()
-            else if(inputPassword.isEmpty())
+            else if(inputPassword.isEmpty() || inputPassword.length < 6)
                 Toast.makeText(baseContext, "Authentication Failed: Password Too Short", Toast.LENGTH_LONG).show()
             else if(inputPassword.length > 32)
                 Toast.makeText(baseContext, "Authentication Failed: Password Too Long", Toast.LENGTH_LONG).show()
