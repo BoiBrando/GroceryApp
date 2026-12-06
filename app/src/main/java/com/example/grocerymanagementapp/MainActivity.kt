@@ -80,6 +80,13 @@ class MainActivity : AppCompatActivity() {
             app.player.play()
         }
 
+        binding.showRecipeDatabaseBtn.setOnClickListener {
+            val intent = Intent(this, RecipesActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+        }
+
         binding.myButtonLogout.setOnClickListener {
             auth.signOut()
             Toast.makeText(this, "Logout Successful", Toast.LENGTH_SHORT).show()

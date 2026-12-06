@@ -23,13 +23,13 @@ class SignupActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
 
         binding.continueBtn.setOnClickListener {
-            val inputEmail = binding.email.getText().toString().trim()
-            val inputPassword = binding.password.getText().toString().trim()
+            val inputEmail = binding.email.text.toString().trim()
+            val inputPassword = binding.password.text.toString().trim()
             if(inputEmail.isEmpty())
                 Toast.makeText(baseContext, "Authentication Failed: Email Too Short", Toast.LENGTH_LONG).show()
             else if(inputEmail.length > 64)
                 Toast.makeText(baseContext, "Authentication Failed: Email Too Long", Toast.LENGTH_LONG).show()
-            else if(!inputEmail.contains("@") || !inputEmail.contains("."))
+            else if(!android.util.Patterns.EMAIL_ADDRESS.matcher(inputEmail).matches())
                 Toast.makeText(baseContext, "Authentication Failed: Email Not Valid", Toast.LENGTH_LONG).show()
             else if(inputPassword.isEmpty() || inputPassword.length < 6)
                 Toast.makeText(baseContext, "Authentication Failed: Password Too Short", Toast.LENGTH_LONG).show()

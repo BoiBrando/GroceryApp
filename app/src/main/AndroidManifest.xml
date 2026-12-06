@@ -49,6 +49,10 @@
             android:label="@string/title_activity_display_food_items"
             android:theme="@style/Theme.GroceryManagementApp"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RecipesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
