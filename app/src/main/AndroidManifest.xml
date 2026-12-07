@@ -57,9 +57,12 @@
             android:name=".AddItemActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".ModifyItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

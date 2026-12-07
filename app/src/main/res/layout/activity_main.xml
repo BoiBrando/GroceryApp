@@ -144,6 +144,13 @@
             android:text="Delete Account"
             android:backgroundTint="#55bb77"/>
 
+        <Button
+            android:id="@+id/changePasswordButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Change Password"
+            android:backgroundTint="#55bb77"/>
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
