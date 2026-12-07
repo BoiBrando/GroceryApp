@@ -8,7 +8,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class GroceryAdapter(private var groceryItems: List<GroceryItem>, private val onDeleteClick: (GroceryItem) -> Unit) : RecyclerView.Adapter<GroceryViewHolder>() {
+class GroceryAdapter(private var groceryItems: List<GroceryItem>,
+                     private val onDeleteClick: (GroceryItem) -> Unit,
+                     private val onModifyClick: (GroceryItem) -> Unit,
+                     private val onIncrementClick: (GroceryItem) -> Unit,
+                     private val onDecrementClick: (GroceryItem) -> Unit) : RecyclerView.Adapter<GroceryViewHolder>() {
 
     // Creates a new row for the RecyclerView
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GroceryViewHolder {
@@ -26,10 +30,18 @@ class GroceryAdapter(private var groceryItems: List<GroceryItem>, private val on
 
         holder.itemName.text = currentItem.itemName
         holder.itemQuantity.text = "Quantity: ${currentItem.quantity}"
-        holder.itemExpiration.text =
-            "Expiration Date: ${currentItem.expirationDate}"
+        holder.itemExpiration.text = "Expiration Date: ${currentItem.expirationDate}"
         holder.itemDeleteButton.setOnClickListener {
             onDeleteClick(currentItem)
+        }
+        holder.itemModifyButton.setOnClickListener {
+            onModifyClick(currentItem)
+        }
+        holder.itemIncrementButton.setOnClickListener {
+            onIncrementClick(currentItem)
+        }
+        holder.itemDecrementButton.setOnClickListener {
+            onDecrementClick(currentItem)
         }
     }
 

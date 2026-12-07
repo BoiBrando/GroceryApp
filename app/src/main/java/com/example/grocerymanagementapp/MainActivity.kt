@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val CAMERA_PERMISSION_CODE = 1
         private const val CAMERA_REQUEST_CODE = 2
+        private const val RECEIPT_REQUEST_CODE = 3
     }
 
     private var imageSize = 640
@@ -104,11 +105,20 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Listener for myButtonScanReceipt
+        // Listener for Scan An Object button
         myButtonScanReceipt.setOnClickListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-                startActivityForResult(intent, CAMERA_REQUEST_CODE)
+                val chooseScan = AlertDialog.Builder(this)
+                    .setTitle("Choose What to Scan")
+                    .setPositiveButton("Items") { dialog, which ->
+                        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                        startActivityForResult(intent, CAMERA_REQUEST_CODE)
+                    }
+                    .setNegativeButton("Receipts         ") { dialog, which ->
+                        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                        startActivityForResult(intent, RECEIPT_REQUEST_CODE)
+                    }
+                    .show()
             }
             else {
                 ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), CAMERA_PERMISSION_CODE)
@@ -116,11 +126,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         myButtonShowDatabase.setOnClickListener {
-            lifecycleScope.launch(Dispatchers.IO) {
-                // This must stay so the masterDatabase can be shown in console
-                val masterItems = masterDatabase.dao.getMasterGroceryItems()
-            }
-            val intent = Intent(this, DisplayFoodItemsActivity::class.java).apply {
+                val intent = Intent(this, DisplayFoodItemsActivity::class.java).apply {
             }
 
             startActivity(intent)
@@ -164,7 +170,8 @@ class MainActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if(resultCode == RESULT_OK) {
             if(requestCode == CAMERA_REQUEST_CODE) {
-
+                // Allows the user to choose between
+                // scanning a receipt or items
                 val thumbnail: Bitmap = data!!.extras!!.get("data") as Bitmap
 
                 var messageString = ""
@@ -256,7 +263,18 @@ class MainActivity : AppCompatActivity() {
                 dialog.show()
 
             }
+            else if(requestCode == RECEIPT_REQUEST_CODE) {
+                val thumbnail: Bitmap = data!!.extras!!.get("data") as Bitmap
+
+                val cvr = ComputerVisionReceipts()
+                cvr.readBarcode(thumbnail, this)
+
+            }
+
+
+
         }
+
     }
 
 

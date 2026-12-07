@@ -12,4 +12,7 @@ class GroceryViewHolder(itemView: View) :
     val itemQuantity: TextView = itemView.findViewById(R.id.itemQuantity)
     val itemExpiration: TextView = itemView.findViewById(R.id.itemExpiration)
     val itemDeleteButton: Button = itemView.findViewById(R.id.itemDeleteButton)
+    val itemModifyButton: Button = itemView.findViewById(R.id.itemModifyButton)
+    val itemIncrementButton: Button = itemView.findViewById(R.id.itemIncrementButton)
+    val itemDecrementButton: Button = itemView.findViewById(R.id.itemDecrementButton)
 }

@@ -25,23 +25,38 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:padding="8dp"
-        app:layout_constraintBottom_toBottomOf="@id/itemAddButton"
+        app:layout_constraintBottom_toTopOf="@id/itemAddButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
     <Button
         android:id="@+id/itemAddButton"
-        android:layout_width="208dp"
+        android:layout_width="0dp"
         android:layout_height="63dp"
-        android:layout_marginTop="600dp"
-        android:layout_marginEnd="100dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="20dp"
         android:backgroundTint="#55bb77"
         android:text="Add Item"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/itemSortButton"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <Button
+        android:id="@+id/itemSortButton"
+        android:layout_width="0dp"
+        android:layout_height="63dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="20dp"
+        android:backgroundTint="#55bb77"
+        android:text="Sort By..."
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/itemAddButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/recyclerView" />
+        app:layout_constraintHorizontal_weight="1" />
 
     <Button
         android:id="@+id/returnButton"
@@ -51,6 +66,5 @@
         android:text="Return to Main Menu"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

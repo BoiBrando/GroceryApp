@@ -8,7 +8,9 @@ plugins {
 android {
     namespace = "com.example.grocerymanagementapp"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -45,6 +47,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -53,14 +56,15 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.ui.graphics)
     implementation(libs.firebase.auth)
     implementation(libs.material)
     testImplementation(libs.junit)
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-//    implementation(libs.play.services.mlkit.barcode.scanning)
     implementation(libs.tensorflow.lite)
     implementation(libs.tensorflow.tensorflow.lite.support)
     implementation(libs.tensorflow.tensorflow.lite.metadata)

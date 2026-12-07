@@ -1,14 +1,20 @@
 package com.example.grocerymanagementapp
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
+import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
@@ -20,9 +26,13 @@ class DisplayFoodItemsActivity : AppCompatActivity() {
     private lateinit var groceryAdapter: GroceryAdapter
     private lateinit var personalDatabase: PersonalDatabase
 
-    @SuppressLint("MissingInflatedId")
+    private lateinit var auth : FirebaseAuth
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        auth = FirebaseAuth.getInstance()
+        val uid = auth.currentUser!!.uid
 
         setContentView(R.layout.activity_display_items)
 
@@ -34,21 +44,48 @@ class DisplayFoodItemsActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         // Attach adapter
-        groceryAdapter = GroceryAdapter(emptyList()) {
-            item -> lifecycleScope.launch(Dispatchers.IO) {
-                personalDatabase.dao.deleteItem(item.itemName)
-            }
+        groceryAdapter = GroceryAdapter(
+            emptyList(),
 
-        }
+            onDeleteClick = { item ->
+                lifecycleScope.launch(Dispatchers.IO) {
+                    personalDatabase.dao.deleteItem(item.itemName, item.userId)
+                }
+            },
+
+            onModifyClick = { item ->
+                val intent = Intent(this, ModifyItemActivity::class.java).apply{
+
+                }
+                intent.putExtra("NAME", item.itemName)
+                startActivity(intent)
+            },
+
+            onIncrementClick = { item ->
+                lifecycleScope.launch(Dispatchers.IO) {
+                    personalDatabase.dao.incrementQuantity(item.itemName, item.userId)
+                }
+            },
+
+            onDecrementClick = { item ->
+                lifecycleScope.launch(Dispatchers.IO) {
+                    personalDatabase.dao.decrementQuantity(item.itemName, item.userId)
+                }
+            }
+        )
+
         recyclerView.adapter = groceryAdapter
 
         // Retrieve items from Room
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
 
-                personalDatabase.dao.getGroceryItemsFlow().flowOn(Dispatchers.IO).collect {
+                personalDatabase.dao.getGroceryItemsFlow(uid).flowOn(Dispatchers.IO).collect {
                     groceryItems -> groceryAdapter.updateItems(groceryItems)
-                    }
+                    // Updates the view
+                    groceryAdapter.updateItems(groceryItems)
+                }
+
             }
         }
 
@@ -57,19 +94,47 @@ class DisplayFoodItemsActivity : AppCompatActivity() {
             finish()
         }
         findViewById<Button>(R.id.itemAddButton).setOnClickListener {
-            lifecycleScope.launch(Dispatchers.IO) {
-                // NEXT TO ADD: CHECK IF ITEM EXISTS BEFORE ADDING IT
-                //if(personalDatabase.dao.checkIfItemExists("Zucchini"))
-                personalDatabase.dao.insert(GroceryItem(1001, 1001, "Zucchini", 1.0, "12/25/26", "Vegetable", "someone"))
+            val intent = Intent(this, AddItemActivity::class.java).apply {
             }
+
+            startActivity(intent)
             lifecycleScope.launch {
                 val groceryItems = withContext(Dispatchers.IO) {
-                    personalDatabase.dao.getGroceryItems()
+                    personalDatabase.dao.getGroceryItems(uid)
                 }
 
                 // Update RecyclerView
                 groceryAdapter.updateItems(groceryItems)
             }
+        }
+        findViewById<Button>(R.id.itemSortButton).setOnClickListener {
+
+            val sortOptions = arrayOf(
+                "Alphabetical",
+                "Expiring First",
+                "Food Type"
+            )
+
+            AlertDialog.Builder(this)
+                .setTitle("Sort by:")
+                .setItems(sortOptions) { dialog, which ->
+
+                    lifecycleScope.launch {
+
+                        val groceryItems = withContext(Dispatchers.IO) {
+
+                            when (which) {
+                                0 -> personalDatabase.dao.getGroceryItemsFlowNameASC(uid)
+                                1 -> personalDatabase.dao.getGroceryItemsFlowExpDESC(uid)
+                                2 -> personalDatabase.dao.getGroceryItemsFlowTypeASC(uid)
+                                else -> emptyList()
+                            }
+                        }
+
+                        groceryAdapter.updateItems(groceryItems)
+                    }
+                }
+                .show()
         }
     }
 }

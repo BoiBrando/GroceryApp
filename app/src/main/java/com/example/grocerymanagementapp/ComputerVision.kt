@@ -111,7 +111,7 @@ class ComputerVision {
 
             // Finally, finish by adding the amount of Detections to the list
             detections.add(Detection(classId = predictedClass, label = labels[predictedClass],
-                confidence = highestConfidence, x = x, y = y, width = width, height = height))
+                    confidence = highestConfidence, x = x, y = y, width = width, height = height))
         }
 
         // Applies non-maximum suppression; SHOULD remove
