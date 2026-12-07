@@ -1,9 +1,19 @@
 <resources>
     <string name="app_name">Grocery Management App</string>
-    <string name="text_view_text">StockPot</string>
+    <string name="text_view_text">Welcome to StockPot</string>
     <string name="button_text_scan_object">Scan An Object</string>
     <string name="button_text_refresh_database">Refresh Database</string>
     <string name="button_text_sign_out">Sign Out</string>
     <string name="title_activity_display_food_items">DisplayFoodItemsActivity</string>
     <string name="button_text_show_database">Show Database</string>
+    <string name="selected_recipe">Selected Recipe: %1$s</string>
+    <string name="recipe_not_found">Recipe not found</string>
+    <string name="no_recipe_loaded">No Recipe Loaded</string>
+    <string name="pantry_symbol">▼ Pantry</string>
+    <string name="recipe_symbol">▼ Recipes</string>
+    <string name="settings_symbol">▼ Settings</string>
+    <string name="pantry_symbol2">▲ Pantry</string>
+    <string name="recipe_symbol2">▲ Recipes</string>
+    <string name="settings_symbol2">▲ Settings</string>
+
 </resources>

@@ -25,6 +25,8 @@ import androidx.media3.common.Player
 import androidx.core.net.toUri
 import android.app.AlertDialog
 import android.widget.ImageView
+import android.view.View
+import androidx.core.view.isVisible
 
 @Suppress("Deprecation")
 
@@ -65,10 +67,10 @@ class MainActivity : AppCompatActivity() {
         myButtonScanReceipt = findViewById(R.id.myButtonScanReceipt)
         myTextViewWelcome = findViewById(R.id.myTextViewWelcome)
         myButtonShowDatabase = findViewById(R.id.myButtonShowDatabase)
-        imageView = findViewById(R.id.imageView)
+        //imageView = findViewById(R.id.imageView)
 
         myButtonScanReceipt.text = getString(R.string.button_text_scan_object)
-        myTextViewWelcome.text = getString(R.string.text_view_text)
+        //myTextViewWelcome.text = getString(R.string.text_view_text)
         myButtonShowDatabase.text = getString(R.string.button_text_show_database)
 
         val app = application as GroceryMusicApplication
@@ -126,10 +128,42 @@ class MainActivity : AppCompatActivity() {
         }
 
         myButtonShowDatabase.setOnClickListener {
-                val intent = Intent(this, DisplayFoodItemsActivity::class.java).apply {
+            val intent = Intent(this, DisplayFoodItemsActivity::class.java).apply {
             }
 
             startActivity(intent)
+        }
+        binding.pantryMenuBtn.setOnClickListener {
+            if (binding.pantryMenuLayout.isVisible) {
+                closeAllMenus()
+            }
+            else {
+                closeAllMenus()
+                binding.pantryMenuLayout.isVisible = true
+                binding.pantryMenuBtn.text = getString(R.string.pantry_symbol2)
+            }
+        }
+
+        binding.recipesMenuBtn.setOnClickListener {
+            if (binding.recipesMenuLayout.isVisible) {
+                closeAllMenus()
+            }
+            else {
+                closeAllMenus()
+                binding.recipesMenuLayout.isVisible =  true
+                binding.recipesMenuBtn.text = getString(R.string.recipe_symbol2)
+            }
+        }
+
+        binding.settingsMenuBtn.setOnClickListener {
+            if (binding.settingsMenuLayout.isVisible) {
+                closeAllMenus()
+            }
+            else {
+                closeAllMenus()
+                binding.settingsMenuLayout.isVisible = true
+                binding.settingsMenuBtn.text = getString(R.string.settings_symbol2)
+            }
         }
 
     }
@@ -276,6 +310,14 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+    private fun closeAllMenus() {
+        binding.pantryMenuLayout.visibility = View.GONE
+        binding.recipesMenuLayout.visibility = View.GONE
+        binding.settingsMenuLayout.visibility = View.GONE
 
+        binding.pantryMenuBtn.text = getString(R.string.pantry_symbol)
+        binding.recipesMenuBtn.text = getString(R.string.recipe_symbol)
+        binding.settingsMenuBtn.text = getString(R.string.settings_symbol)
+    }
 
 }

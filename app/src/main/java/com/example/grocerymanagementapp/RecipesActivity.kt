@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import android.view.View
 import android.widget.LinearLayout
 import com.google.firebase.auth.FirebaseAuth
+import android.widget.ArrayAdapter
 
 class RecipesActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRecipesBinding
@@ -30,21 +31,27 @@ class RecipesActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityRecipesBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        recipeDatabase  = RecipeDatabase.getDatabase(this)
+        recipeDatabase = RecipeDatabase.getDatabase(this)
         recipeDao = recipeDatabase.recipeDao()
         ingredientDao = recipeDatabase.ingredientDao()
+        binding.changeRecipeNameBtn.isEnabled = false
+        binding.changeIngredientBtn.isEnabled = false
+        binding.addIngredientToRecipeBtn.isEnabled = false
+        binding.deleteIngredientBtn.isEnabled = false
+
 
         setupBackButtons()
-
         addRecipe()
         addIngredient()
         saveRecipe()
 
         openUpdateRecipeScreen()
         loadRecipeForEditing()
+        setupUpdateMenuButtons()
+        saveRecipeName()
         updateIngredient()
-        saveRecipeChanges()
-
+        addIngredientToRecipe()
+        deleteIngredientFromRecipe()
         deleteRecipe()
         loadRecipes()
 
@@ -60,7 +67,11 @@ class RecipesActivity : AppCompatActivity() {
     private fun showScreen(layout: LinearLayout) {
         binding.mainMenuLayout.visibility = View.GONE
         binding.addRecipeLayout.visibility = View.GONE
-        binding.updateRecipeLayout.visibility = View.GONE
+        binding.updateMenuLayout.visibility = View.GONE
+        binding.changeRecipeNameLayout.visibility = View.GONE
+        binding.changeIngredientLayout.visibility = View.GONE
+        binding.addIngredientToRecipeLayout.visibility = View.GONE
+        binding.deleteIngredientLayout.visibility = View.GONE
         binding.deleteRecipeLayout.visibility = View.GONE
         binding.showRecipesLayout.visibility = View.GONE
 
@@ -71,7 +82,8 @@ class RecipesActivity : AppCompatActivity() {
         binding.goBackBtn2.setOnClickListener {
             showScreen(binding.mainMenuLayout)
         }
-        binding.goBackBtn3.setOnClickListener {
+        binding.goBackBtnUpdate.setOnClickListener {
+            clearUpdateMenu()
             showScreen(binding.mainMenuLayout)
         }
         binding.goBackBtn4.setOnClickListener {
@@ -80,7 +92,20 @@ class RecipesActivity : AppCompatActivity() {
         binding.goBackBtn5.setOnClickListener {
             showScreen(binding.mainMenuLayout)
         }
+        binding.goBackBtnRecipeName.setOnClickListener {
+            showScreen(binding.updateMenuLayout)
+        }
+        binding.goBackBtnIngredient.setOnClickListener {
+            showScreen(binding.updateMenuLayout)
+        }
+        binding.goBackBtnAddIngredient.setOnClickListener {
+            showScreen(binding.updateMenuLayout)
+        }
+        binding.goBackBtnDeleteIngredient.setOnClickListener {
+            showScreen(binding.updateMenuLayout)
+        }
     }
+
     private fun addRecipe() {
         binding.addRecipeBtn.setOnClickListener {
             showScreen(binding.addRecipeLayout)
@@ -91,14 +116,35 @@ class RecipesActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupUpdateMenuButtons() {
+        binding.changeRecipeNameBtn.setOnClickListener {
+            showScreen(binding.changeRecipeNameLayout)
+        }
+        binding.changeIngredientBtn.setOnClickListener {
+            showScreen(binding.changeIngredientLayout)
+        }
+        binding.addIngredientToRecipeBtn.setOnClickListener {
+            showScreen(binding.addIngredientToRecipeLayout)
+        }
+        binding.deleteIngredientBtn.setOnClickListener {
+            showScreen(binding.deleteIngredientLayout)
+        }
+    }
+
     private fun loadRecipeForEditing() {
         binding.loadRecipeBtn.setOnClickListener {
             lifecycleScope.launch {
                 val uid = auth.currentUser?.uid ?: return@launch
                 val recipeName = binding.updateRecipeNameInput.text.toString()
-                val recipe = recipeDao.getRecipeByName(recipeName,uid)
+                val recipe = recipeDao.getRecipeByName(recipeName, uid)
                 if (recipe != null) {
+                    binding.selectedRecipeText.text = getString(R.string.selected_recipe, recipe.recipeName)
+                    binding.changeRecipeNameBtn.isEnabled = true
+                    binding.changeIngredientBtn.isEnabled = true
+                    binding.addIngredientToRecipeBtn.isEnabled = true
+                    binding.deleteIngredientBtn.isEnabled = true
                     selectedRecipe = recipe
+                    setupIngredientAutocomplete()
                     binding.newRecipeNameInput.setText(recipe.recipeName)
                     selectedIngredients.clear()
                     selectedIngredients.addAll(ingredientDao.getIngredientsByRecipeId(recipe.recipeId))
@@ -107,35 +153,111 @@ class RecipesActivity : AppCompatActivity() {
                         displayText += "${it.ingredientName} - ${it.quantityValue}\n"
                     }
                     binding.currentIngredientsText.text = displayText
-            }
-            }
-        }
-    }
-
-
-    private fun saveRecipeChanges() {
-        binding.saveRecipeChangesBtn.setOnClickListener {
-            lifecycleScope.launch {
-                val recipe = selectedRecipe ?: return@launch
-                val updatedRecipe = recipe.copy(recipeName = binding.newRecipeNameInput.text.toString())
-                recipeDao.updateRecipe(updatedRecipe)
-                showScreen(binding.mainMenuLayout)
-            }
-        }
-    }
-    private fun updateIngredient() {
-        binding.updateIngredientBtn.setOnClickListener {
-            lifecycleScope.launch {
-                val recipe = selectedRecipe ?: return@launch
-                val ingredient = ingredientDao.findIngredient(recipe.recipeId, binding.editIngredientNameInput.text.toString())
-                if (ingredient != null) {
-                    val updatedIngredient = ingredient.copy(ingredientName = binding.newIngredientNameInput.text.toString(),
-                        quantityValue = binding.editQuantityInput.text.toString())
-                    ingredientDao.updateIngredient(updatedIngredient)
+                }
+                else {
+                    binding.selectedRecipeText.text = getString(R.string.recipe_not_found)
+                    binding.changeRecipeNameBtn.isEnabled = false
+                    binding.changeIngredientBtn.isEnabled = false
+                    binding.addIngredientToRecipeBtn.isEnabled = false
+                    binding.deleteIngredientBtn.isEnabled = false
                 }
             }
         }
     }
+
+    private fun saveRecipeName() {
+        binding.saveRecipeNameBtn.setOnClickListener {
+            lifecycleScope.launch {
+                val recipe = selectedRecipe ?: return@launch
+                val updatedRecipe  =  recipe.copy(recipeName = binding.newRecipeNameInput.text.toString())
+                recipeDao.updateRecipe(updatedRecipe)
+                selectedRecipe = updatedRecipe
+                refreshRecipeAutocomplete()
+                refreshRecipeDisplay()
+                showScreen(binding.updateMenuLayout)
+            }
+        }
+    }
+
+    private fun addIngredientToRecipe() {
+        binding.saveNewIngredientBtn.setOnClickListener {
+            lifecycleScope.launch {
+                val recipe = selectedRecipe ?: return@launch
+                val ingredientName = binding.addIngredientNameInput.text.toString()
+                val quantity = binding.addIngredientQuantityInput.text.toString()
+                if (ingredientName.isBlank() || quantity.isBlank()) {
+                    return@launch
+                }
+                val ingredient = Ingredient(
+                    ingredientName = ingredientName,
+                    quantityValue = quantity,
+                    recipeId = recipe.recipeId
+                )
+                ingredientDao.insertIngredient(ingredient)
+                binding.addIngredientNameInput.text?.clear()
+                binding.addIngredientQuantityInput.text?.clear()
+                setupIngredientAutocomplete()
+                refreshRecipeDisplay()
+                showScreen(binding.updateMenuLayout)
+            }
+        }
+    }
+
+    private fun deleteIngredientFromRecipe() {
+        binding.confirmDeleteIngredientBtn.setOnClickListener {
+            lifecycleScope.launch {
+                val recipe = selectedRecipe ?: return@launch
+                val ingredient = ingredientDao.findIngredient(recipe.recipeId,binding.deleteIngredientNameInput.text.toString())
+                if (ingredient != null) {
+                    ingredientDao.deleteIngredient(ingredient)
+                    binding.deleteIngredientNameInput.setText("")
+                    setupIngredientAutocomplete()
+                    refreshRecipeDisplay()
+                    showScreen(binding.updateMenuLayout)
+                }
+            }
+        }
+    }
+
+    private fun updateIngredient() {
+        binding.saveIngredientChangesBtn.setOnClickListener {
+            lifecycleScope.launch {
+                val recipe = selectedRecipe ?: return@launch
+                val ingredient = ingredientDao.findIngredient(recipe.recipeId, binding.oldIngredientNameInput.text.toString())
+                if (ingredient != null) {
+                    val updatedIngredient = ingredient.copy(ingredientName = binding.newIngredientNameInput.text.toString(),
+                        quantityValue = binding.editQuantityInput.text.toString())
+                    ingredientDao.updateIngredient(updatedIngredient)
+                    setupIngredientAutocomplete()
+                    binding.newIngredientNameInput.setText("")
+                    binding.oldIngredientNameInput.setText("")
+                    binding.editQuantityInput.setText("")
+                    refreshRecipeDisplay()
+                    showScreen(binding.updateMenuLayout)
+                }
+            }
+        }
+    }
+
+    private fun clearUpdateMenu() {
+        selectedRecipe = null
+        binding.updateRecipeNameInput.setText("")
+        binding.selectedRecipeText.text = getString(R.string.no_recipe_loaded)
+        binding.currentIngredientsText.text = ""
+        binding.newRecipeNameInput.setText("")
+        binding.oldIngredientNameInput.setText("")
+        binding.newIngredientNameInput.setText("")
+        binding.editQuantityInput.setText("")
+        binding.addIngredientNameInput.setText("")
+        binding.addIngredientQuantityInput.setText("")
+        binding.deleteIngredientNameInput.setText("")
+        binding.deleteRecipeNameInput.setText("")
+        binding.changeRecipeNameBtn.isEnabled = false
+        binding.changeIngredientBtn.isEnabled = false
+        binding.addIngredientToRecipeBtn.isEnabled = false
+        binding.deleteIngredientBtn.isEnabled = false
+    }
+
     private fun deleteRecipe() {
         binding.deleteRecipeBtn.setOnClickListener {
             showScreen(binding.deleteRecipeLayout)
@@ -150,6 +272,7 @@ class RecipesActivity : AppCompatActivity() {
                 val recipe = recipeDao.getRecipeByName(recipeName,uid)
                 if (recipe != null) {
                     recipeDao.deleteRecipe(recipe)
+                    refreshRecipeAutocomplete()
                     binding.deleteRecipeNameInput.setText("")
 
                     showScreen(binding.mainMenuLayout)
@@ -157,6 +280,7 @@ class RecipesActivity : AppCompatActivity() {
             }
         }
     }
+
     private fun loadRecipes() {
         binding.showRecipesBtn.setOnClickListener {
             showScreen(binding.showRecipesLayout)
@@ -187,6 +311,7 @@ class RecipesActivity : AppCompatActivity() {
             }
         }
     }
+
     private fun addIngredient() {
         binding.addIngredientBtn.setOnClickListener {
 
@@ -225,6 +350,7 @@ class RecipesActivity : AppCompatActivity() {
                     ingredientDao.insertIngredient(ingredientWithRecipeId)
                 }
                 pendingIngredients.clear()
+                refreshRecipeAutocomplete()
                 binding.recipeNameInput.setText("")
                 binding.ingredientNameInput.setText("")
                 binding.quantityValueInput.setText("")
@@ -235,9 +361,48 @@ class RecipesActivity : AppCompatActivity() {
         }
     }
 
+    private suspend fun refreshRecipeDisplay() {
+        val recipe = selectedRecipe ?: return
+        selectedIngredients.clear()
+        selectedIngredients.addAll(ingredientDao.getIngredientsByRecipeId(recipe.recipeId))
+        var displayText = ""
+        selectedIngredients.forEach {
+            displayText += "${it.ingredientName} - ${it.quantityValue}\n"
+        }
+        binding.currentIngredientsText.text = displayText
+        binding.selectedRecipeText.text = getString(R.string.selected_recipe,recipe.recipeName)
+
+    }
+
+    private suspend fun refreshRecipeAutocomplete() {
+        val uid =  auth.currentUser?.uid ?: return
+        val recipes = recipeDao.getRecipesByUser(uid)
+        val recipeNames = recipes.map { it.recipeName }
+        val adapter = ArrayAdapter(this@RecipesActivity,
+            android.R.layout.simple_dropdown_item_1line,recipeNames)
+        binding.updateRecipeNameInput.setAdapter(adapter)
+        binding.deleteRecipeNameInput.setAdapter(adapter)
+    }
     private fun openUpdateRecipeScreen() {
         binding.updateRecipesBtn.setOnClickListener {
-            showScreen(binding.updateRecipeLayout)
+            clearUpdateMenu()
+            showScreen(binding.updateMenuLayout)
+            lifecycleScope.launch {
+                refreshRecipeAutocomplete()
+            }
         }
+    }
+
+    private suspend fun setupIngredientAutocomplete() {
+        val recipe = selectedRecipe ?: return
+        val ingredients = ingredientDao.getIngredientsByRecipeId(recipe.recipeId)
+        val ingredientNames = ingredients.map {
+            it.ingredientName
+        }
+        val ingredientAdapter = ArrayAdapter(this@RecipesActivity,
+            android.R.layout.simple_dropdown_item_1line,
+            ingredientNames)
+        binding.oldIngredientNameInput.setAdapter(ingredientAdapter)
+        binding.deleteIngredientNameInput.setAdapter(ingredientAdapter)
     }
 }

@@ -29,7 +29,10 @@ abstract class RecipeDatabase: RoomDatabase() {
                     context.applicationContext,
                     RecipeDatabase::class.java,
                     "RecipeDatabase"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
+
 
                 INSTANCE = recipeDatabase
                 return recipeDatabase

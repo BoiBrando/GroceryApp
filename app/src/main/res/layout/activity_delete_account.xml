@@ -14,12 +14,10 @@
         android:layout_height="wrap_content"
         android:text="Yes"
         android:backgroundTint="#55bb77"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.227"
+        app:layout_constraintTop_toBottomOf="@id/recipeImage"
+        app:layout_constraintBottom_toTopOf="@id/goBackButton"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/goBackButton"
@@ -27,24 +25,43 @@
         android:layout_height="wrap_content"
         android:text="No"
         android:backgroundTint="#55bb77"
+        app:layout_constraintTop_toBottomOf="@id/deleteButton"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.778"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/textViewQuestion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Delete Account?"
-        android:textColor="@color/high_blue"
+        android:text="Are you sure?"
+        android:textColor="#CC0000"
         android:textSize="36sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.526"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.114" />
+        app:layout_constraintBottom_toTopOf="@id/textViewQuestion2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/textViewQuestion2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clicking yes will delete your account."
+        android:textColor="#CC0000"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/textViewQuestion"
+        app:layout_constraintBottom_toTopOf="@id/recipeImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/recipeImage"
+        android:layout_width="254dp"
+        android:layout_height="260dp"
+        android:src="@drawable/stop"
+        app:layout_constraintTop_toBottomOf="@id/textViewQuestion2"
+        app:layout_constraintBottom_toTopOf="@id/deleteButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

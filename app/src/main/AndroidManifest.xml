@@ -54,11 +54,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".RecipesActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
             android:name=".AddItemActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

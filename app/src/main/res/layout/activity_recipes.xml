@@ -26,36 +26,42 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="What would you like to do?"
-            android:textSize="24sp" />
+            android:textColor="#0000FF"
+            android:textSize="32sp" />
 
         <Button
             android:id="@+id/showRecipesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Show Recipes" />
 
         <Button
             android:id="@+id/addRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Add Recipe" />
 
         <Button
             android:id="@+id/updateRecipesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Update Recipe" />
 
         <Button
             android:id="@+id/deleteRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Delete Recipe" />
 
         <Button
             android:id="@+id/returnToMainMenuBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Return" />
 
     </LinearLayout>
@@ -83,7 +89,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Recipe Name"
-                android:inputType="text" />
+                android:inputType="text"
+                android:maxLength="50"/>
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -96,7 +103,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Ingredient Name"
-                android:inputType="text" />
+                android:inputType="text"
+                android:maxLength="50"/>
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -109,7 +117,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Quantity (e.g. 2 cups)"
-                android:inputType="text" />
+                android:inputType="text"
+                android:maxLength="30"/>
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -117,6 +126,7 @@
             android:id="@+id/addIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Add Ingredient" />
 
         <androidx.recyclerview.widget.RecyclerView
@@ -131,12 +141,14 @@
             android:id="@+id/saveRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Save Recipe" />
 
         <Button
             android:id="@+id/goBackBtn2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -144,118 +156,272 @@
     <!-- Update Recipe Screen -->
 
     <LinearLayout
-        android:id="@+id/updateRecipeLayout"
+        android:id="@+id/updateMenuLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:visibility="gone"
+
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <AutoCompleteTextView
+            android:id="@+id/updateRecipeNameInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/updateRecipeNameInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Update Recipe"
-                android:inputType="text" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/newRecipeNameInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="New Recipe Name"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editIngredientNameInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Ingredient Name"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/newIngredientNameInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="New Ingredient Name"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editQuantityInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="New Quantity"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="wrap_content"
+            android:hint="Recipe Name"
+            android:maxLength="50"/>
 
         <Button
-            android:id="@+id/updateIngredientBtn"
+            android:id="@+id/loadRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Update Ingredient" />
+            android:backgroundTint="#55bb77"
+            android:text="Load Recipe" />
+
+        <TextView
+            android:id="@+id/selectedRecipeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No Recipe Loaded" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="200dp">
+
+            <TextView
+                android:id="@+id/currentIngredientsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ingredients will appear here"
+                android:textSize="16sp"/>
+        </ScrollView>
 
         <Button
-            android:id="@+id/addIngredientBtn2"
+            android:id="@+id/changeRecipeNameBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Change Recipe Name" />
+
+        <Button
+            android:id="@+id/changeIngredientBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Change Ingredient" />
+
+        <Button
+            android:id="@+id/addIngredientToRecipeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Add Ingredient" />
 
         <Button
             android:id="@+id/deleteIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Delete Ingredient" />
 
         <Button
-            android:id="@+id/goBackBtn3"
+            android:id="@+id/goBackBtnUpdate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Go Back" />
 
-        <Button
-            android:id="@+id/loadRecipeBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Load Recipe" />
+    </LinearLayout>
+
+    <!-- Within Update Layout Is Update Recipe Name Layout -->
+
+    <LinearLayout
+        android:id="@+id/changeRecipeNameLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/currentIngredientsText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="16sp"/>
-
-        <Button
-            android:id="@+id/saveRecipeChangesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Save Recipe Changes"/>
+            android:text="Change Recipe Name" />
+
+        <EditText
+            android:id="@+id/newRecipeNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="New Recipe Name"
+            android:maxLength="50"/>
+
+        <Button
+            android:id="@+id/saveRecipeNameBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Save" />
+
+        <Button
+            android:id="@+id/goBackBtnRecipeName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Go Back" />
+
+    </LinearLayout>
+
+    <!-- Within Update Layout Is Update Ingredient Layout -->
+
+    <LinearLayout
+        android:id="@+id/changeIngredientLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Change Ingredient" />
+
+        <AutoCompleteTextView
+            android:id="@+id/oldIngredientNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Current Ingredient Name"
+            android:maxLength="50"/>
+
+        <EditText
+            android:id="@+id/newIngredientNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="New Ingredient Name"
+            android:maxLength="50"/>
+
+        <EditText
+            android:id="@+id/editQuantityInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="New Quantity"
+            android:maxLength="30"/>
+
+        <Button
+            android:id="@+id/saveIngredientChangesBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Save Changes" />
+
+        <Button
+            android:id="@+id/goBackBtnIngredient"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Go Back" />
+
+    </LinearLayout>
+
+    <!-- Within Update Layout Is Adding Ingredient Layout -->
+
+    <LinearLayout
+        android:id="@+id/addIngredientToRecipeLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Ingredient" />
+
+        <EditText
+            android:id="@+id/addIngredientNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ingredient Name"
+            android:maxLength="50"/>
+
+        <EditText
+            android:id="@+id/addIngredientQuantityInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Quantity"
+            android:maxLength="30"/>
+
+        <Button
+            android:id="@+id/saveNewIngredientBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Add Ingredient" />
+
+        <Button
+            android:id="@+id/goBackBtnAddIngredient"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Go Back" />
+
+    </LinearLayout>
+
+    <!-- Within Update Layout Is Delete Ingredient Layout -->
+
+    <LinearLayout
+        android:id="@+id/deleteIngredientLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delete Ingredient" />
+
+        <AutoCompleteTextView
+            android:id="@+id/deleteIngredientNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ingredient Name"
+            android:maxLength="50"/>
+
+        <Button
+            android:id="@+id/confirmDeleteIngredientBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Delete Ingredient" />
+
+        <Button
+            android:id="@+id/goBackBtnDeleteIngredient"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
+            android:text="Go Back" />
 
     </LinearLayout>
 
@@ -272,28 +438,43 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <TextView
+            android:id="@+id/deleteRecipeWarningText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_gravity="center_horizontal"
+            android:text="Warning: This recipe and all of its ingredients will be deleted."
+            android:textColor="#CC0000"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <AutoCompleteTextView
                 android:id="@+id/deleteRecipeNameInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Recipe Name"
-                android:inputType="text"/>
+                android:inputType="text"
+                android:maxLength="50"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/confirmDeleteRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Delete Recipe" />
 
         <Button
             android:id="@+id/goBackBtn4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="#55bb77"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -302,8 +483,8 @@
 
     <LinearLayout
         android:id="@+id/showRecipesLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
@@ -312,15 +493,37 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/recipesTextView"
+            android:id="@+id/recipesTitleText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="18sp"/>
+            android:layout_marginTop="32dp"
+            android:layout_gravity="center_horizontal"
+            android:text="Your Stored Recipes"
+            android:textColor="#0000FF"
+            android:textSize="32sp"
+            android:textStyle="bold"/>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/recipesTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:textSize="18sp" />
+
+        </ScrollView>
 
         <Button
             android:id="@+id/goBackBtn5"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#55bb77"
             android:text="Go Back" />
 
     </LinearLayout>
