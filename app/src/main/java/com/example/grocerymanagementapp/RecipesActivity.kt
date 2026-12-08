@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.google.firebase.auth.FirebaseAuth
 import android.widget.ArrayAdapter
+import android.widget.Toast
 
 class RecipesActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRecipesBinding
@@ -169,7 +170,13 @@ class RecipesActivity : AppCompatActivity() {
         binding.saveRecipeNameBtn.setOnClickListener {
             lifecycleScope.launch {
                 val recipe = selectedRecipe ?: return@launch
-                val updatedRecipe  =  recipe.copy(recipeName = binding.newRecipeNameInput.text.toString())
+                val recipeName = binding.newRecipeNameInput.text.toString().trim()
+                if (recipeName.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Recipe name cannot be blank", Toast.LENGTH_SHORT
+                    ).show()
+                    return@launch
+                }
+                val updatedRecipe = recipe.copy(recipeName = recipeName)
                 recipeDao.updateRecipe(updatedRecipe)
                 selectedRecipe = updatedRecipe
                 refreshRecipeAutocomplete()
@@ -186,6 +193,8 @@ class RecipesActivity : AppCompatActivity() {
                 val ingredientName = binding.addIngredientNameInput.text.toString()
                 val quantity = binding.addIngredientQuantityInput.text.toString()
                 if (ingredientName.isBlank() || quantity.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Ingredient name or quantity name cannot be blank", Toast.LENGTH_SHORT
+                    ).show()
                     return@launch
                 }
                 val ingredient = Ingredient(
@@ -207,13 +216,25 @@ class RecipesActivity : AppCompatActivity() {
         binding.confirmDeleteIngredientBtn.setOnClickListener {
             lifecycleScope.launch {
                 val recipe = selectedRecipe ?: return@launch
-                val ingredient = ingredientDao.findIngredient(recipe.recipeId,binding.deleteIngredientNameInput.text.toString())
+                val ingredientName = binding.deleteIngredientNameInput.text.toString().trim()
+                if (ingredientName.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Ingredient name cannot be blank", Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+                val ingredient = ingredientDao.findIngredient(
+                    recipe.recipeId,
+                    ingredientName
+                )
                 if (ingredient != null) {
                     ingredientDao.deleteIngredient(ingredient)
                     binding.deleteIngredientNameInput.setText("")
                     setupIngredientAutocomplete()
                     refreshRecipeDisplay()
                     showScreen(binding.updateMenuLayout)
+                }
+                else {
+                    Toast.makeText(this@RecipesActivity, "Ingredient not found", Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
@@ -223,10 +244,22 @@ class RecipesActivity : AppCompatActivity() {
         binding.saveIngredientChangesBtn.setOnClickListener {
             lifecycleScope.launch {
                 val recipe = selectedRecipe ?: return@launch
-                val ingredient = ingredientDao.findIngredient(recipe.recipeId, binding.oldIngredientNameInput.text.toString())
+                val oldIngredientName = binding.oldIngredientNameInput.text.toString().trim()
+                val newIngredientName = binding.newIngredientNameInput.text.toString().trim()
+                val quantity = binding.editQuantityInput.text.toString().trim()
+                if (oldIngredientName.isBlank() || newIngredientName.isBlank() || quantity.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Ingredient names and quantity cannot be blank",
+                        Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+                val ingredient = ingredientDao.findIngredient(
+                    recipe.recipeId,
+                    oldIngredientName
+                )
                 if (ingredient != null) {
-                    val updatedIngredient = ingredient.copy(ingredientName = binding.newIngredientNameInput.text.toString(),
-                        quantityValue = binding.editQuantityInput.text.toString())
+                    val updatedIngredient = ingredient.copy(ingredientName = newIngredientName,
+                        quantityValue = quantity
+                    )
                     ingredientDao.updateIngredient(updatedIngredient)
                     setupIngredientAutocomplete()
                     binding.newIngredientNameInput.setText("")
@@ -234,6 +267,10 @@ class RecipesActivity : AppCompatActivity() {
                     binding.editQuantityInput.setText("")
                     refreshRecipeDisplay()
                     showScreen(binding.updateMenuLayout)
+                }
+                else {
+                    Toast.makeText(this@RecipesActivity, "Ingredient not found", Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
@@ -267,6 +304,8 @@ class RecipesActivity : AppCompatActivity() {
                 val uid = auth.currentUser?.uid ?: return@launch
                 val recipeName = binding.deleteRecipeNameInput.text.toString()
                 if (recipeName.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Recipe name cannot be blank", Toast.LENGTH_SHORT
+                    ).show()
                     return@launch
                 }
                 val recipe = recipeDao.getRecipeByName(recipeName,uid)
@@ -318,6 +357,8 @@ class RecipesActivity : AppCompatActivity() {
             val ingredientName = binding.ingredientNameInput.text.toString()
             val quantity = binding.quantityValueInput.text.toString()
             if (ingredientName.isBlank() || quantity.isBlank()) {
+                Toast.makeText(this@RecipesActivity, "You cannot leave ingredient name or quantity blank", Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
             val ingredient = Ingredient(
@@ -336,8 +377,22 @@ class RecipesActivity : AppCompatActivity() {
         binding.saveRecipeBtn.setOnClickListener {
             lifecycleScope.launch {
                 val uid = auth.currentUser?.uid ?: return@launch
-                val recipeName = binding.recipeNameInput.text.toString()
+                val recipeName = binding.recipeNameInput.text.toString().trim()
                 if (recipeName.isBlank()) {
+                    Toast.makeText(this@RecipesActivity, "Recipe name cannot be blank", Toast.LENGTH_SHORT
+                    ).show()
+                    return@launch
+                }
+                if (pendingIngredients.isEmpty()) {
+                    Toast.makeText(this@RecipesActivity, "Recipe must contain at least one ingredient", Toast.LENGTH_SHORT
+                    ).show()
+                    return@launch
+                }
+                if (pendingIngredients.any {
+                        it.ingredientName.isBlank() || it.quantityValue.isBlank()
+                    }) {
+                    Toast.makeText(this@RecipesActivity, "All ingredients must have a name and quantity", Toast.LENGTH_SHORT
+                    ).show()
                     return@launch
                 }
                 val recipe = Recipe(
@@ -346,7 +401,8 @@ class RecipesActivity : AppCompatActivity() {
                 )
                 currentRecipeId = recipeDao.insertRecipe(recipe).toInt()
                 pendingIngredients.forEach { ingredient ->
-                    val ingredientWithRecipeId = ingredient.copy(recipeId = currentRecipeId)
+                    val ingredientWithRecipeId =
+                        ingredient.copy(recipeId = currentRecipeId)
                     ingredientDao.insertIngredient(ingredientWithRecipeId)
                 }
                 pendingIngredients.clear()
@@ -354,9 +410,7 @@ class RecipesActivity : AppCompatActivity() {
                 binding.recipeNameInput.setText("")
                 binding.ingredientNameInput.setText("")
                 binding.quantityValueInput.setText("")
-
                 showScreen(binding.mainMenuLayout)
-
             }
         }
     }
