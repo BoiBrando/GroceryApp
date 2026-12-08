@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#90EE90">
+    android:background="#c0f0d0">
 
     <!-- Main Menu -->
 
@@ -26,42 +26,42 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="What would you like to do?"
-            android:textColor="#0000FF"
+            android:textColor="#038833"
             android:textSize="32sp" />
 
         <Button
             android:id="@+id/showRecipesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Show Recipes" />
 
         <Button
             android:id="@+id/addRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Add Recipe" />
 
         <Button
             android:id="@+id/updateRecipesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Update Recipe" />
 
         <Button
             android:id="@+id/deleteRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Delete Recipe" />
 
         <Button
             android:id="@+id/returnToMainMenuBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Return" />
 
     </LinearLayout>
@@ -126,7 +126,7 @@
             android:id="@+id/addIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Add Ingredient" />
 
         <androidx.recyclerview.widget.RecyclerView
@@ -141,14 +141,14 @@
             android:id="@+id/saveRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Save Recipe" />
 
         <Button
             android:id="@+id/goBackBtn2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -178,13 +178,14 @@
             android:id="@+id/loadRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Load Recipe" />
 
         <TextView
             android:id="@+id/selectedRecipeText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="#038833"
             android:text="No Recipe Loaded" />
 
         <ScrollView
@@ -203,35 +204,35 @@
             android:id="@+id/changeRecipeNameBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Change Recipe Name" />
 
         <Button
             android:id="@+id/changeIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Change Ingredient" />
 
         <Button
             android:id="@+id/addIngredientToRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Add Ingredient" />
 
         <Button
             android:id="@+id/deleteIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Delete Ingredient" />
 
         <Button
             android:id="@+id/goBackBtnUpdate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -266,14 +267,14 @@
             android:id="@+id/saveRecipeNameBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Save" />
 
         <Button
             android:id="@+id/goBackBtnRecipeName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -322,14 +323,14 @@
             android:id="@+id/saveIngredientChangesBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Save Changes" />
 
         <Button
             android:id="@+id/goBackBtnIngredient"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -371,14 +372,14 @@
             android:id="@+id/saveNewIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Add Ingredient" />
 
         <Button
             android:id="@+id/goBackBtnAddIngredient"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -413,14 +414,14 @@
             android:id="@+id/confirmDeleteIngredientBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Delete Ingredient" />
 
         <Button
             android:id="@+id/goBackBtnDeleteIngredient"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -467,14 +468,14 @@
             android:id="@+id/confirmDeleteRecipeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Delete Recipe" />
 
         <Button
             android:id="@+id/goBackBtn4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>
@@ -499,7 +500,7 @@
             android:layout_marginTop="32dp"
             android:layout_gravity="center_horizontal"
             android:text="Your Stored Recipes"
-            android:textColor="#0000FF"
+            android:textColor="#038833"
             android:textSize="32sp"
             android:textStyle="bold"/>
 
@@ -523,7 +524,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="#55bb77"
+            android:backgroundTint="#037823"
             android:text="Go Back" />
 
     </LinearLayout>

@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#90EE90">
+    android:background="#c0f0d0">
 
     <TextView
         android:id="@+id/tvTitle"
@@ -14,7 +14,7 @@
         android:text="Your StockPot:"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#222222"
+        android:textColor="#038833"
         android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -37,7 +37,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginEnd="6dp"
         android:layout_marginBottom="20dp"
-        android:backgroundTint="#55bb77"
+        android:backgroundTint="#037823"
         android:text="Add Item"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -51,7 +51,7 @@
         android:layout_marginStart="6dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="20dp"
-        android:backgroundTint="#55bb77"
+        android:backgroundTint="#037823"
         android:text="Sort By..."
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@id/itemAddButton"
@@ -62,7 +62,7 @@
         android:id="@+id/returnButton"
         android:layout_width="208dp"
         android:layout_height="63dp"
-        android:backgroundTint="#55bb77"
+        android:backgroundTint="#037823"
         android:text="Return to Main Menu"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

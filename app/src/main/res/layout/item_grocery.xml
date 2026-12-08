@@ -40,14 +40,14 @@
                 android:id="@+id/itemDeleteButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#55bb77"
+                android:backgroundTint="#037823"
                 android:text="Delete Item"/>
 
             <Button
                 android:id="@+id/itemModifyButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#55bb77"
+                android:backgroundTint="#037823"
                 android:text="Modify Item"/>
 
         </LinearLayout>
@@ -63,14 +63,14 @@
                 android:id="@+id/itemIncrementButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#55bb77"
+                android:backgroundTint="#037823"
                 android:text="Increment Quantity"/>
 
             <Button
                 android:id="@+id/itemDecrementButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#55bb77"
+                android:backgroundTint="#037823"
                 android:text="Decrement Quantity"/>
 
         </LinearLayout>

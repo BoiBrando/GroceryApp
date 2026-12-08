@@ -13,6 +13,7 @@ class ComputerVisionReceipts() {
 
     fun readBarcode(bm : Bitmap, cont : Context) {
 
+        // Hard-code some of the UPC values to work with the receipts
 
 
 

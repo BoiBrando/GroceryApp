@@ -68,13 +68,14 @@ class PasswordActivity : AppCompatActivity() {
                 .addOnFailureListener {Toast.makeText(this, "Current password is incorrect", Toast.LENGTH_SHORT
                     ).show()
                 }
-            binding.goBackButton.setOnClickListener {
-                Toast.makeText(this, "Returned Successful", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-                startActivity(intent)
+
+        }
+        binding.goBackButton.setOnClickListener {
+            Toast.makeText(this, "Returned Successfully", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
+            startActivity(intent)
         }
     }
 }
