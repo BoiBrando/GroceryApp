@@ -96,7 +96,7 @@
             android:id="@+id/myButtonScanReceipt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Scan Objects"
+            android:text="Scan Objects or Receipts"
             android:backgroundTint="#239843"/>
 
     </LinearLayout>
@@ -117,7 +117,7 @@
             android:id="@+id/showRecipeDatabaseBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Show Recipe Database"
+            android:text="Show Recipes"
             android:backgroundTint="#239843"/>
 
     </LinearLayout>

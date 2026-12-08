@@ -98,6 +98,7 @@
         android:id="@+id/returnButtonAddItem"
         android:layout_width="208dp"
         android:layout_height="63dp"
+        android:layout_marginTop="44dp"
         android:backgroundTint="#037823"
         android:text="Return to Pantry"
         app:layout_constraintEnd_toEndOf="parent"
